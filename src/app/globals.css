@@ -3,25 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf3e4;
+  --foreground: #3b2f2a;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--background);
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  word-break: keep-all;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* 스크롤해도 움직이지 않는 배경 (iOS는 background-attachment: fixed를 지원하지 않음) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 36rem at 100% 100%, #ffc9a8 0%, transparent 70%),
+    radial-gradient(40rem 30rem at 0% 55%, #ffe0cc 0%, transparent 70%),
+    linear-gradient(165deg, #fffaf0 0%, #fdeedb 50%, #fddcc5 100%);
 }
